@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0B0C0E;
+  color: #DCDFE3;
+}
+
+::selection {
+  background: rgba(201, 169, 104, 0.35);
+  color: #F4F5F6;
+}
+
+/* thin custom scrollbar for that premium feel */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #0B0C0E; }
+::-webkit-scrollbar-thumb { background: #2A2D33; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3e45; }
+
+@layer components {
+  .input {
+    @apply w-full rounded-sm border border-white/[0.18] bg-black/35 px-4 py-3.5 text-chrome1 font-body text-[0.95rem] placeholder:text-textdim transition-shadow;
+  }
+  .input:focus {
+    @apply outline-none border-accent;
+    box-shadow: 0 0 0 3px rgba(201, 169, 104, 0.14);
+  }
+}
